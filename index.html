@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
 <title>Prototype</title>
 <style>
 /* ============ fonts ============ */
@@ -146,19 +146,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .notch[data-state="shelf"]{--w:540px;--h:292px;--r:28px;--accent:var(--pink)}
 .notch[data-state="hub"]{--w:720px;--h:712px;--r:28px;--accent:var(--cyan)}
 
-/* liquid glass: chrome only (the shell itself) */
+/* liquid glass: the material the notch, the hub, the approval card and the shelf are cut from */
 .glass-shell{
   position:absolute;inset:0;border-radius:inherit;
-  background:linear-gradient(180deg, rgba(28,33,47,.80) 0%, rgba(14,18,27,.74) 52%, rgba(10,13,19,.80) 100%);
-  -webkit-backdrop-filter:blur(26px) saturate(180%);
-  backdrop-filter:blur(26px) saturate(180%);
-  border:1px solid var(--k130);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18), inset 0 -1px 0 rgba(255,255,255,.04);
+  background:linear-gradient(180deg, var(--glass-1) 0%, var(--glass-2) 56%, var(--glass-3) 100%);
+  -webkit-backdrop-filter:blur(30px) saturate(190%) brightness(1.04);
+  backdrop-filter:blur(30px) saturate(190%) brightness(1.04);
+  border:1px solid var(--glass-line);
+  box-shadow:
+    inset 0 1px 0 var(--glass-top),
+    inset 0 -1px 0 var(--glass-bot),
+    inset 0 -26px 30px -26px var(--glass-spec),
+    inset 1px 0 0 var(--glass-edge),
+    inset -1px 0 0 var(--glass-edge),
+    inset 0 0 0 1px var(--glass-ring);
+}
+.glass-shell::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:
+    radial-gradient(120% 46% at 50% 108%, var(--glass-spec) 0%, transparent 62%),
+    radial-gradient(80% 26% at 50% -6%, rgba(255,255,255,.09) 0%, transparent 70%);
+  opacity:.9;transition:opacity .5s ease;
 }
 .glass-shell::after{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:linear-gradient(180deg, color-mix(in srgb, var(--red) 12%, transparent) 0%, transparent 34%);
-  opacity:.75;transition:background .5s ease;
+  background:linear-gradient(180deg, color-mix(in srgb, var(--red) 9%, transparent) 0%, transparent 30%);
+  opacity:.7;transition:background .5s ease;
 }
 .notch::after{
   content:"";position:absolute;left:14%;right:14%;top:0;height:1px;z-index:3;
@@ -1306,12 +1319,21 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
   --redtext: var(--acctext);
   --onred: var(--onacc);
   --glass-1: rgba(18,18,21,.90);
-  --glass-2: rgba(11,11,13,.94);
-  --glass-3: rgba(9,9,11,.96);
-  --glass-line: rgba(242,237,228,.13);
-  --glass-top: rgba(242,237,228,.13);
-  --glass-bot: rgba(0,0,0,.60);
-  --notch-shadow: 0 26px 70px -30px rgba(0,0,0,.95), 0 0 0 1px rgba(242,237,228,.03);
+  --glass-2: rgba(14,14,17,.92);
+  --glass-3: rgba(11,11,13,.94);
+  --glass-floor: .90;
+  --glass-ink: .62;
+  --glass-line: rgba(242,237,228,.16);
+  --glass-top: rgba(242,237,228,.30);
+  --glass-bot: rgba(0,0,0,.55);
+  --glass-ring: rgba(242,237,228,.06);
+  --glass-edge: rgba(242,237,228,.09);
+  --glass-spec: rgba(255,255,255,.10);
+  --glass-inner: rgba(242,237,228,.05);
+  --glass-inner-line: rgba(242,237,228,.11);
+  --glass-sheen: rgba(255,255,255,.05);
+  --accmark: var(--acc);
+  --notch-shadow: 0 34px 90px -34px rgba(0,0,0,.98), 0 12px 26px -14px rgba(0,0,0,.62), 0 0 0 1px rgba(242,237,228,.05);
   --desk-shadow: 0 40px 120px -50px rgba(0,0,0,.95);
   --plinth: transparent;
   --plinth-w: 0px;
@@ -1423,13 +1445,22 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
   --red2: var(--acc);
   --redtext: var(--acctext);
   --onred: var(--onacc);
-  --glass-1: rgba(255,253,249,.94);
-  --glass-2: rgba(250,246,238,.96);
-  --glass-3: rgba(245,240,230,.97);
-  --glass-line: rgba(20,17,14,.15);
-  --glass-top: rgba(255,255,255,.95);
-  --glass-bot: rgba(20,17,14,.07);
-  --notch-shadow: 0 26px 54px -20px rgba(74,54,26,.42), 0 4px 10px -3px rgba(74,54,26,.22), 0 0 0 1px rgba(20,17,14,.10);
+  --glass-1: rgba(255,253,249,.90);
+  --glass-2: rgba(252,248,241,.92);
+  --glass-3: rgba(248,244,236,.94);
+  --glass-floor: .90;
+  --glass-ink: .68;
+  --glass-line: rgba(20,17,14,.14);
+  --glass-top: rgba(255,255,255,.90);
+  --glass-bot: rgba(20,17,14,.06);
+  --glass-ring: rgba(20,17,14,.05);
+  --glass-edge: rgba(20,17,14,.07);
+  --glass-spec: rgba(255,255,255,.45);
+  --glass-inner: rgba(255,255,255,.34);
+  --glass-inner-line: rgba(20,17,14,.08);
+  --glass-sheen: rgba(255,255,255,.55);
+  --accmark: var(--acc);
+  --notch-shadow: 0 34px 80px -30px rgba(74,54,26,.46), 0 12px 24px -14px rgba(74,54,26,.26), 0 0 0 1px rgba(20,17,14,.09);
   --desk-shadow: 0 40px 100px -55px rgba(74,54,26,.45);
   --plinth: rgba(11,10,8,.94);
   --plinth-w: 7px;
@@ -1542,13 +1573,22 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
   --red2: var(--acc);
   --redtext: var(--acctext);
   --onred: var(--onacc);
-  --glass-1: rgba(255,253,249,.94);
-  --glass-2: rgba(250,246,238,.96);
-  --glass-3: rgba(245,240,230,.97);
-  --glass-line: rgba(20,17,14,.15);
-  --glass-top: rgba(255,255,255,.95);
-  --glass-bot: rgba(20,17,14,.07);
-  --notch-shadow: 0 26px 54px -20px rgba(74,54,26,.42), 0 4px 10px -3px rgba(74,54,26,.22), 0 0 0 1px rgba(20,17,14,.10);
+  --glass-1: rgba(255,253,249,.90);
+  --glass-2: rgba(252,248,241,.92);
+  --glass-3: rgba(248,244,236,.94);
+  --glass-floor: .90;
+  --glass-ink: .68;
+  --glass-line: rgba(20,17,14,.14);
+  --glass-top: rgba(255,255,255,.90);
+  --glass-bot: rgba(20,17,14,.06);
+  --glass-ring: rgba(20,17,14,.05);
+  --glass-edge: rgba(20,17,14,.07);
+  --glass-spec: rgba(255,255,255,.45);
+  --glass-inner: rgba(255,255,255,.34);
+  --glass-inner-line: rgba(20,17,14,.08);
+  --glass-sheen: rgba(255,255,255,.55);
+  --accmark: var(--acc);
+  --notch-shadow: 0 34px 80px -30px rgba(74,54,26,.46), 0 12px 24px -14px rgba(74,54,26,.26), 0 0 0 1px rgba(20,17,14,.09);
   --desk-shadow: 0 40px 100px -55px rgba(74,54,26,.45);
   --plinth: rgba(11,10,8,.94);
   --plinth-w: 7px;
@@ -1640,6 +1680,56 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
 [data-theme="light"][data-accent="graphite"]{--acc:#3A352F;--onacc:#FFF8F3;--acctext:#3A352F;}
 :root{--acc:#C4121F;--onacc:#FFF6F2;--acctext:#F0566A;}
 
+/* ============ the material, applied to what sits on it ============ */
+/* glass is the default; solid is the alternative under the same eight presets */
+[data-material="glass"] .card,
+[data-material="glass"] .agent-row,
+[data-material="glass"] .kpi,
+[data-material="glass"] .sh-item,
+[data-material="glass"] .shelf-row,
+[data-material="glass"] .state-card,
+[data-material="glass"] .ask-field,
+[data-material="glass"] .cmd-block,
+[data-material="glass"] .ap-cmd,
+[data-material="glass"] .appr-cmd,
+[data-material="glass"] .log,
+[data-material="glass"] .tabs{
+  background:var(--glass-inner);
+  border-color:var(--glass-inner-line);
+  box-shadow:inset 0 1px 0 var(--glass-sheen);
+  -webkit-backdrop-filter:blur(14px) saturate(150%);
+  backdrop-filter:blur(14px) saturate(150%);
+}
+/* the approval card keeps its red, on glass */
+[data-material="glass"] .card-approval{
+  background:linear-gradient(180deg, var(--r120), var(--r50) 58%, var(--glass-inner) 100%);
+  border-color:var(--r450);
+  box-shadow:inset 0 1px 0 var(--glass-sheen), inset 0 0 0 1px var(--r70);
+}
+/* the accent where it has to be a mark on the glass: the tone that actually clears 3:1 */
+[data-material="glass"] .ask-caret,
+[data-material="glass"] .tab[aria-selected="true"]::after{background:var(--accmark)}
+/* muted type pays for the material: more ink, not less */
+[data-material="glass"]{
+  --k400:rgba(var(--fg-rgb),var(--glass-ink));
+  --k420:rgba(var(--fg-rgb),calc(var(--glass-ink) - .06));
+  --k450:rgba(var(--fg-rgb),calc(var(--glass-ink) - .05));
+  --k460:rgba(var(--fg-rgb),calc(var(--glass-ink) - .04));
+  --k500:rgba(var(--fg-rgb),calc(var(--glass-ink) - .02));
+  --k550:rgba(var(--fg-rgb),calc(var(--glass-ink) - .01));
+  --k600:rgba(var(--fg-rgb),calc(var(--glass-ink) + .02));
+  --k640:rgba(var(--fg-rgb),calc(var(--glass-ink) + .04));
+  --k720:rgba(var(--fg-rgb),calc(var(--glass-ink) + .10));
+}
+/* solid: the same surface, opaque */
+[data-material="solid"] .glass-shell{
+  background:var(--surface);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  border:1px solid var(--k90);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.03);
+}
+[data-material="solid"] .glass-shell::before,
+[data-material="solid"] .glass-shell::after{display:none}
 </style>
 </head>
 <body>
@@ -1652,16 +1742,16 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
         <button data-theme-set="dark" aria-pressed="false">Obsidian</button>
         <button data-theme-set="light" aria-pressed="false">Paper</button>
       </span>
-      <span class="topmeta-txt">Brand system <b>·</b> Obsidian and Paper</span>
+      <span class="topmeta-txt">Brand system <b>·</b> glass over Obsidian and Paper</span>
     </div>
   </div>
 
   <section class="intro">
-    <h1>One red mark,<br><em>on obsidian or paper.</em></h1>
-    <p>Skylo is a notch that holds eight states. Bone on near-black, or ink on paper, set in Fraunces and Instrument Sans, and it spends a single accent mark per screen: the one thing that is live, or the one thing waiting on you. The accent belongs to whoever is using it. The discipline does not.</p>
+    <h1>One red mark,<br><em>under glass.</em></h1>
+    <p>Skylo is a notch that holds eight states, cut from one material: glass, at 0.90 of its own surface, blurred, with a rim that catches the light. Bone on near-black or ink on paper underneath, eight presets to set its colour, and a single accent mark per screen: the one thing that is live, or the one thing waiting on you. The accent belongs to whoever is using it. The discipline does not.</p>
     <div class="intro-meta">
       <span class="pill">8 states</span>
-      <span class="pill">2 themes · 5 accents</span>
+      <span class="pill">glass · 2 themes · 8 presets</span>
       <span class="pill">15 screens × 2 viewports × 2 themes</span>
       <span class="pill">frame locked, six dials open</span>
     </div>
@@ -2203,7 +2293,7 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
 
       <div class="stage-caption">
         <span>Click the notch to open the hub · <span class="mono">Esc</span> collapses · <span class="mono">1-8</span> switch state</span>
-        <span class="mono">chrome is glass · content is solid</span>
+        <span class="mono">one material · notch, hub, approval, shelf</span>
       </div>
       <div class="stage-bar" id="stateBar">
         <span class="lbl">State</span>
@@ -2258,7 +2348,7 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
         <p class="note">Not because we do not trust you. Because these five are what keeps a screen readable in any accent, at any density, on any menu bar.</p>
         <h3 style="margin-top:22px">Refused, and why</h3>
         <ul class="refused">
-          <li><span class="no">no</span>background images or gradients behind live text: the wallpaper would decide the contrast</li>
+          <li><span class="no">no</span>an opacity under the floor: the glass keeps 0.90 of its own surface, so a wallpaper can only move the composite inside a range the palette already passes. Below it the wallpaper decides the contrast, and the check beside this list is what proves the floor holds</li>
           <li><span class="no">no</span>your own fonts or type scale: 38px is measured, not chosen</li>
           <li><span class="no">no</span>per-agent or per-state colours: a state must read as a shape, not a hue</li>
           <li><span class="no">no</span>anything that changes the notch height or the eight state geometries</li>
@@ -2303,6 +2393,17 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
           <div class="presets" id="presetRow"></div>
           <p class="note">Named sets, one per theme. Every one of them passes AA before it ships, so you cannot pick a broken starting point.</p>
         </div>
+        <div class="dial">
+          <div class="preset-row">
+            <span class="lbl" style="margin:0">Material</span>
+            <span class="mono" id="floorRead" style="margin-left:auto;font-size:10px;color:var(--k400)">floor 0.90</span>
+          </div>
+          <div class="seg-row" id="materialRow">
+            <button data-material-set="glass" aria-pressed="true">Glass</button>
+            <button data-material-set="solid" aria-pressed="false">Solid</button>
+          </div>
+          <p class="note">Glass is the default in both themes: the notch, the hub, the approval card and the shelf are one material that shows what is behind them. The eight presets still set its colour.</p>
+        </div>
         <button class="reveal" id="advToggle" aria-expanded="false" aria-controls="advBox">
           <span>Set your own three values<span class="reveal-sub">Background, foreground and accent, per theme. The check below updates as you type.</span></span>
           <span class="arw">&#9656;</span>
@@ -2332,6 +2433,7 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
           <h3>The check</h3>
           <span class="verdict" id="verdict">pass</span>
         </div>
+        <p class="note" id="floorNote"></p>
         <div class="check-table" id="checkTable"></div>
         <p class="note" id="checkNote">Every pair that decides whether this notch is readable, measured on the colours you have chosen, not on ours.</p>
       </div>
@@ -2339,7 +2441,7 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
         <div class="check-head"><h3>The material</h3><span class="lbl" style="margin:0">notch over a light bar · over a dark bar</span></div>
         <div class="bars" id="barStrips"></div>
         <p class="note" id="edgeNote"></p>
-        <p class="note">The notch never borrows its colour from the menu bar. It keeps its own surface, a hairline in the foreground tone, and a shadow, so it stays an object on any desktop.</p>
+        <p class="note">The notch borrows light from the bar, not colour. It keeps 0.90 of its own surface, blurs what is behind it, and carries a rim and a shadow, so it stays an object on any desktop without handing the wallpaper a vote on whether the type reads.</p>
       </div>
     </div>
   </section>
@@ -2383,671 +2485,8 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
     <div class="cov-note">Widths and heights are the real ones the component animates between. Hover a specimen to see it at full size.</div>
   </section>
 
-  <!-- ============ 2. live ============ -->
-  <section class="sec" id="live">
-    <div class="sec-head">
-      <div>
-        <h2>The live notch</h2>
-        <p>Click the notch to open the hub. Switch states from the bar below, or with the keys in your preferences. Everything inside is the real component, not a picture.</p>
-      </div>
-    </div>
-
-    <div class="stage">
-      <div class="screen">
-        <div class="wallpaper"></div>
-        <div class="menubar">
-          <div class="mb-left"><span class="mb-app">Skylo</span><span>File</span><span>Edit</span><span>View</span></div>
-          <div class="mb-right"><span class="mono">9:14</span><span>◔</span><span class="mb-batt"><i></i></span></div>
-        </div>
-        <div class="desk-window dw-1">
-          <div class="dw-doc">
-            <div class="dw-t">Notch layout spec</div>
-            <p>One surface holds a decision. Eight states share one shape language, and colour is never decoration.</p>
-            <p>Approval holds for two minutes, then falls back to the hub with the request still open.</p>
-          </div>
-        </div>
-        <div class="desk-window dw-2"><div class="dw-grid"><i></i><i></i><i></i><i></i></div></div>
-        <div class="dock"><i></i><i></i><i></i><i></i><i></i></div>
-
-        <div class="notch" id="notch" data-state="idle">
-          <div class="glass-shell"></div>
-
-          <!-- 1 idle -->
-          <div class="st st-idle">
-            <span class="idle-dot"></span>
-            <span class="idle-label"><b>Idle</b> · waiting for you</span>
-            <span class="idle-right"><span class="mascot m-idle idle-m"></span><span class="kbd">⌘K</span></span>
-          </div>
-
-          <!-- 2 working -->
-          <div class="st st-working">
-            <span class="wk-dots"><i></i><i></i><i></i></span>
-            <span class="wk-label">Claude <span>· planning</span></span>
-            <span class="wk-right">92.4k<span class="mascot m-working wk-m"></span></span>
-            <span class="wk-track"><i></i></span>
-          </div>
-
-          <!-- 3 quick ask -->
-          <div class="st st-ask">
-            <div class="ask-top">
-              <span class="mascot m-quickask ask-m"></span>
-              <div class="ask-field">
-                <span class="ask-caret"></span>
-                <span class="ask-ph">Ask across your agents</span>
-                <button class="ask-send" data-goto="ask" aria-label="Send">↑</button>
-              </div>
-            </div>
-            <div class="ask-chips">
-              <span class="chip">Summarize today's changes</span>
-              <span class="chip">What broke the build?</span>
-              <span class="chip">Draft a status note</span>
-            </div>
-            <div class="ask-hint">Answered from the context your agents already share · <span class="kbd">↵</span></div>
-          </div>
-
-          <!-- 4 approval -->
-          <div class="st st-approval">
-            <div class="ap-rail"></div>
-            <div class="ap-head">
-              <span class="mascot m-approval ap-m"></span>
-              <div style="min-width:0">
-                <div class="ap-title">Run the production build?</div>
-                <div class="ap-sub">Codex needs your approval before it writes anything.</div>
-              </div>
-              <span class="ap-wait"><i></i>waiting 2m</span>
-            </div>
-            <div class="ap-cmd"><span class="p">$</span>npm run build -- --prod<span class="cp">COPY</span></div>
-            <div class="ap-facts">
-              <span>dir <b>~/skylo-web</b></span>
-              <span>touches <b>12 files</b></span>
-              <span>network <b>none</b></span>
-              <span>est <b>38s</b></span>
-            </div>
-            <div class="ap-actions">
-              <button class="btn btn-primary" data-goto="approval">Approve &amp; run</button>
-              <button class="btn btn-ghost" data-goto="approval">Review</button>
-            </div>
-          </div>
-
-          <!-- 5 done -->
-          <div class="st st-done">
-            <div class="dn-ring">✓</div>
-            <div class="dn-title">Build finished</div>
-            <div class="dn-sub">38s · 12 files · nothing deployed</div>
-            <div class="dn-actions">
-              <button class="btn btn-ghost btn-sm" data-goto="hub">Open log</button>
-              <button class="btn btn-primary btn-sm" data-goto="hub">Back to hub</button>
-            </div>
-          </div>
-
-          <!-- 6 error -->
-          <div class="st st-error">
-            <div class="er-rail"></div>
-            <div class="er-body">
-              <span class="mascot m-error er-m"></span>
-              <div style="min-width:0">
-                <div class="er-title">Build failed</div>
-                <div class="er-line"><b>✕ src/panel.ts:88</b> Type 'NotchState' is not assignable to 'SurfaceState'</div>
-                <div class="er-more">+2 more · nothing was deployed · <span class="mono">dist/</span> untouched</div>
-              </div>
-            </div>
-            <div class="er-actions">
-              <button class="btn btn-primary btn-sm" data-goto="error">Retry build</button>
-              <button class="btn btn-ghost btn-sm" data-goto="hub">Dismiss</button>
-              <span class="kbd">⌘.</span>
-            </div>
-          </div>
-
-          <!-- 7 tokens -->
-          <div class="st st-tokens">
-            <div class="tk-head">
-              <div>
-                <div class="tk-label">Tokens today</div>
-                <div class="tk-big">184.2<small>k</small></div>
-              </div>
-              <div class="tk-cost"><b>$3.18</b><span>today</span></div>
-            </div>
-            <div class="tk-meter">
-              <i style="width:50.2%;background:var(--bone)"></i>
-              <i style="width:33.2%;background:var(--mid)"></i>
-              <i style="width:16.6%;background:var(--graphite)"></i>
-            </div>
-            <div class="tk-legend">
-              <span><i style="background:var(--bone)"></i>Claude <b>92.4k</b></span>
-              <span><i style="background:var(--mid)"></i>Codex <b>61.2k</b></span>
-              <span><i style="background:var(--graphite)"></i>Gemini <b>30.6k</b></span>
-            </div>
-            <div class="tk-week">
-              <span class="tk-week-lbl">7 days</span>
-              <span class="tk-bars">
-                <i style="height:92%"></i><i style="height:81%"></i><i style="height:100%"></i><i style="height:89%"></i><i style="height:78%"></i><i style="height:95%"></i><i style="height:84%"></i>
-              </span>
-              <span class="tk-week-tot">1.24M <span>· $21.40</span></span>
-            </div>
-            <div class="tk-foot">42% saved by handoff <span class="mascot m-working tk-m"></span></div>
-          </div>
-
-          <!-- 8 shelf -->
-          <div class="st st-shelf">
-            <div class="sh-head">
-              <span class="mascot m-idle sh-m"></span>
-              <span class="sh-title">Shelf</span>
-              <span class="sh-count">4 artifacts · 1.1 MB</span>
-            </div>
-            <div class="sh-grid">
-              <div class="sh-item"><span class="sh-kind md">MD</span><span style="min-width:0"><span class="sh-name">Notch layout spec.md</span><span class="sh-meta">12.4 KB · Claude</span></span></div>
-              <div class="sh-item"><span class="sh-kind png">PNG</span><span style="min-width:0"><span class="sh-name">panel-states.png</span><span class="sh-meta">1.1 MB · Codex</span></span></div>
-              <div class="sh-item"><span class="sh-kind md">MD</span><span style="min-width:0"><span class="sh-name">Token report · Dec.md</span><span class="sh-meta">8.1 KB · Gemini</span></span></div>
-              <div class="sh-item"><span class="sh-kind lg">LOG</span><span style="min-width:0"><span class="sh-name">build.log</span><span class="sh-meta">3.2 KB · Codex</span></span></div>
-            </div>
-            <div class="sh-foot">Drop a file here to pin it to the notch</div>
-          </div>
-
-<div class="panel" id="panel" role="dialog" aria-label="Skylo panel">
-          <header class="panel-head">
-            <div class="head-mascot-wrap">
-              <span class="head-mascot mascot m-idle" id="headMascot"></span>
-            </div>
-            <div class="head-text">
-              <div class="head-title">
-                <h2>Skylo</h2>
-                <span class="state-chip" id="stateChip"><span class="dot"></span><span id="stateChipText">Idle</span></span>
-              </div>
-              <div class="head-sub" id="headSub">3 agents connected · 1 approval waiting</div>
-            </div>
-            <div class="head-actions">
-              <button class="icon-btn" id="closeBtn" title="Collapse (Esc)" aria-label="Collapse">
-                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 5.5 7 9.5 11 5.5"/></svg>
-              </button>
-            </div>
-          </header>
-
-          <nav class="tabs" id="tabs" role="tablist" aria-label="Sections">
-            <span class="tab-ind" id="tabInd"></span>
-            <button class="tab" role="tab" data-tab="hub" aria-selected="true">Agent Hub</button>
-            <button class="tab" role="tab" data-tab="ask" aria-selected="false">Quick Ask</button>
-            <button class="tab" role="tab" data-tab="tokens" aria-selected="false">Tokens</button>
-            <button class="tab" role="tab" data-tab="shelf" aria-selected="false">Shelf</button>
-          </nav>
-
-          <div class="views" id="views">
-
-            <!-- ===== AGENT HUB ===== -->
-            <section class="view active" data-view="hub">
-              <div class="view-inner">
-
-                <button class="agent-row" data-agent="claude">
-                  <span class="avatar" style="background:var(--bone);color:var(--surface2)">C</span>
-                  <span class="agent-main">
-                    <span class="agent-name">Claude <span class="badge live">working</span></span>
-                    <span class="agent-meta">Planning · 2 tasks · started 9:12</span>
-                  </span>
-                  <span class="agent-tok mono">92.4k</span>
-                </button>
-
-                <button class="agent-row" data-agent="codex">
-                  <span class="avatar" style="background:var(--raise3);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(242,237,228,.18)">X</span>
-                  <span class="agent-main">
-                    <span class="agent-name">Codex <span class="badge">editing</span></span>
-                    <span class="agent-meta">4 files in skylo-web · waiting on approval</span>
-                  </span>
-                  <span class="agent-tok mono">61.2k</span>
-                </button>
-
-                <button class="agent-row" data-agent="gemini">
-                  <span class="avatar" style="background:var(--raise);color:var(--bone);box-shadow:inset 0 0 0 1px rgba(242,237,228,.12)">G</span>
-                  <span class="agent-main">
-                    <span class="agent-name">Gemini <span class="badge">idle</span></span>
-                    <span class="agent-meta">Ready · last run 18 min ago</span>
-                  </span>
-                  <span class="agent-tok mono">30.6k</span>
-                </button>
-
-                <div class="card">
-                  <div class="card-head">
-                    <h3>Shared context handoff</h3>
-                    <span class="tok-badge mono">−40% tokens</span>
-                  </div>
-                  <p style="margin-top:6px">Claude finished the layout spec and passed the same context to Codex. Nothing was re-sent, so the second agent started with the plan already loaded.</p>
-                  <div class="chain">
-                    <span class="chip"><span class="d" style="background:var(--bone)"></span>Claude</span>
-                    <span class="chain-arrow">handoff</span>
-                    <span class="chip"><span class="d" style="background:var(--mid)"></span>Codex</span>
-                    <span class="chip mono" style="margin-left:auto">ctx 8.4k</span>
-                  </div>
-                </div>
-
-                <div class="card card-approval">
-                  <div class="card-head">
-                    <span class="eyebrow">Approval needed</span>
-                    <span class="badge" style="color:var(--k400);border-color:rgba(242,237,228,.18);background:rgba(242,237,228,.04)">waiting 2m</span>
-                  </div>
-                  <div class="appr-body">
-                    <div style="min-width:0;flex:1">
-                      <h3>Codex wants to run a build</h3>
-                      <p style="margin-top:4px">Production build for skylo-web. Writes to <strong>dist/</strong> and overwrites the last output.</p>
-                    </div>
-                  </div>
-                  <div class="appr-cmd mono">npm run build -- --prod</div>
-                  <div class="appr-actions">
-                    <button class="btn btn-primary" id="approveInline">Approve &amp; run</button>
-                    <button class="btn btn-ghost" data-goto="approval">Review</button>
-                  </div>
-                </div>
-
-              </div>
-            </section>
-
-            <!-- ===== APPROVAL SCREEN ===== -->
-            <section class="view" data-view="approval">
-              <div class="view-inner">
-                <div class="screen-head">
-                  <button class="back" data-goto="hub">← Agent Hub</button>
-                </div>
-                <div class="screen-body">
-                  <div>
-                    <h3 class="screen-title">Run the production build?</h3>
-                    <p class="screen-sub">Codex is ready to build skylo-web and needs your approval before it writes anything.</p>
-                  </div>
-                  <div class="cmd-block">
-                    <span class="p mono">$</span>
-                    <code>npm run build -- --prod</code>
-                    <button class="copy" data-copy="npm run build -- --prod">copy</button>
-                  </div>
-                  <div class="detail-grid">
-                    <div class="detail"><div class="k">Working dir</div><div class="v mono">~/skylo-web</div></div>
-                    <div class="detail"><div class="k">Touches</div><div class="v">12 files</div></div>
-                    <div class="detail"><div class="k">Network</div><div class="v">none</div></div>
-                    <div class="detail"><div class="k">Estimated</div><div class="v">38s</div></div>
-                  </div>
-                  <div class="steps">
-                    <div class="step"><span class="n">1</span>Clean <span class="mono" style="margin-left:6px">dist/</span> and copy assets<span class="m">~4s</span></div>
-                    <div class="step"><span class="n">2</span>Transform 214 modules<span class="m">~26s</span></div>
-                    <div class="step"><span class="n">3</span>Write build output<span class="m">~8s</span></div>
-                  </div>
-                  <div class="risk">
-                    <span class="ico">▲</span>
-                    <p>This overwrites the current <span class="mono">dist/</span> output. The previous build stays in git history.</p>
-                  </div>
-                  <div class="screen-actions">
-                    <button class="btn btn-primary" id="approveRun">Approve &amp; run</button>
-                    <button class="btn btn-danger" id="rejectRun">Reject</button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- ===== SUCCESS ===== -->
-            <section class="view" data-view="success">
-              <div class="view-inner">
-                <div class="success">
-                  <div class="check-ring"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19 7"/></svg></div>
-                  <h3 class="screen-title">Build finished</h3>
-                  <p class="screen-sub" style="max-width:340px">38s · 12 files written · <span class="mono">dist/</span> updated. Nothing was deployed.</p>
-                  <div class="screen-actions" style="justify-content:center">
-                    <button class="btn btn-ghost" data-goto="error">Open log</button>
-                    <button class="btn btn-primary" data-goto="hub">Back to hub</button>
-                  </div>
-                  <div class="res">
-                    <div class="r"><span class="k">Duration</span><span class="v mono">38s</span></div>
-                    <div class="r"><span class="k">Files</span><span class="v mono">12</span></div>
-                    <div class="r"><span class="k">Output</span><span class="v mono">dist/</span></div>
-                    <div class="r"><span class="k">Commit</span><span class="v mono">a3f21c9</span></div>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- ===== ERROR ===== -->
-            <section class="view" data-view="error">
-              <div class="view-inner">
-                <div class="screen-head">
-                  <button class="back" data-goto="hub">← Agent Hub</button>
-                  <span class="badge" style="margin-left:auto;color:var(--coral);border-color:rgba(255,107,122,.3);background:rgba(255,107,122,.08)">failed</span>
-                </div>
-                <div class="screen-body">
-                  <div>
-                    <h3 class="screen-title" style="color:var(--bone)">Build failed</h3>
-                    <p class="screen-sub">Codex stopped after 3 attempts. Nothing was deployed and <span class="mono">dist/</span> is untouched.</p>
-                  </div>
-                  <div class="log"><span class="err">✕ src/panel.ts:88</span>  Type 'NotchState' is not assignable to 'SurfaceState'
-<span class="err">✕ src/tokens.ts:41</span>  Object is possibly 'undefined'
-<span class="ok">✓</span> 214 modules transformed
-<span class="ok">✓</span> build exited with code 1 after 12.4s</div>
-                  <div class="card card-tight">
-                    <div class="card-head"><h3>Suggested fix</h3><span class="eyebrow">from Claude</span></div>
-                    <p style="margin-top:6px">Widen <span class="mono">NotchState</span> so it covers the panel states, then guard the token lookup on line 41. Claude can open a patch and hand it back to Codex to rebuild.</p>
-                    <div class="appr-actions"><button class="btn btn-ghost" data-goto="hub">Ask Claude to patch</button></div>
-                  </div>
-                  <div class="screen-actions">
-                    <button class="btn btn-primary" id="retryBtn">Retry build</button>
-                    <button class="btn btn-ghost" data-goto="hub">Dismiss</button>
-                  </div>
-                </div>
-              </div>
-            </section>
-            <!-- ===== QUICK ASK ===== -->
-            <section class="view" data-view="ask">
-              <div class="view-inner ask-wrap">
-                <form class="ask-field" id="askForm">
-                  <input id="askInput" type="text" placeholder="Ask anything about your work" autocomplete="off" aria-label="Ask anything">
-                  <button class="send" type="submit" aria-label="Send">
-                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 11.5V2.5M3 6.5 7 2.5 11 6.5"/></svg>
-                  </button>
-                </form>
-
-                <div class="suggest" id="suggest">
-                  <button class="sug" data-ask="Summarize today's changes">Summarize today's changes</button>
-                  <button class="sug" data-ask="What broke the build?">What broke the build?</button>
-                  <button class="sug" data-ask="Draft a status note for the team">Draft a status note</button>
-                </div>
-
-                <div class="card" id="answerCard" hidden>
-                  <div class="answer-head">
-                    <span class="eyebrow" id="answerEyebrow">answer</span>
-                    <span class="meta mono" id="answerMeta"></span>
-                  </div>
-                  <div class="thinking" id="thinking"><i></i><i></i><i></i></div>
-                  <div id="answerBody" hidden>
-                    <h3 style="margin-top:2px" id="answerTitle">Today, in short</h3>
-                    <p style="margin-top:6px" id="answerText">Claude rewrote the panel layout and Codex moved the token tracker onto the shared context. Two tasks finished, one is waiting on your approval for a production build. Nothing has been deployed since this morning.</p>
-                    <p style="margin-top:8px;font-size:11.5px;color:var(--k400)">Answered from 3 agents · 8.4k context · 2.1s</p>
-                  </div>
-                </div>
-
-                <div class="tip">
-                  <span class="mascot m-quickask empty-m"></span>
-                  <div class="t"><b>Ask in your own words.</b> Skylo answers from the context your agents already share, so a question costs a fraction of a fresh run.</div>
-                </div>
-
-                <div id="recentWrap">
-                  <div class="eyebrow" style="margin:6px 2px 8px">Recent</div>
-                  <div class="view-inner" style="gap:8px">
-                    <button class="shelf-row" data-ask="Which agent used the most tokens today?">
-                      <span class="file-ico">?</span>
-                      <span style="min-width:0">
-                        <span class="shelf-name">Which agent used the most tokens today?</span>
-                        <span class="shelf-meta">answered 24 min ago</span>
-                      </span>
-                      <span class="shelf-right">→</span>
-                    </button>
-                    <button class="shelf-row" data-ask="What changed in the panel layout?">
-                      <span class="file-ico">?</span>
-                      <span style="min-width:0">
-                        <span class="shelf-name">What changed in the panel layout?</span>
-                        <span class="shelf-meta">answered 1h ago</span>
-                      </span>
-                      <span class="shelf-right">→</span>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- ===== TOKENS ===== -->
-            <section class="view" data-view="tokens">
-              <div class="view-inner">
-                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-                  <div class="segmented" id="periodSeg">
-                    <button class="seg" data-period="today" aria-pressed="true">Today</button>
-                    <button class="seg" data-period="week" aria-pressed="false">7 days</button>
-                    <button class="seg" data-period="month" aria-pressed="false">30 days</button>
-                    <button class="seg" data-period="cached" aria-pressed="false">Cached</button>
-                  </div>
-                  <span class="eyebrow mono" id="periodNote">live · updated 9:14</span>
-                </div>
-
-                <div id="tokenData">
-                  <div class="kpis">
-                    <div class="kpi"><div class="k">Tokens</div><div class="v" id="kpiTok">184.2k</div><div class="s" id="kpiTokSub">3 agents</div></div>
-                    <div class="kpi"><div class="k">Est. cost</div><div class="v" id="kpiCost">$3.18</div><div class="s" id="kpiCostSub">this period</div></div>
-                    <div class="kpi"><div class="k">Saved</div><div class="v" id="kpiSaved">42%</div><div class="s">by handoff</div></div>
-                  </div>
-
-                  <div class="card card-tight">
-                    <div class="card-head"><h3>By agent</h3><span class="eyebrow mono" id="barsTotal">184.2k total</span></div>
-                    <div style="margin-top:8px">
-                      <div class="bar-row"><span class="bar-label">Claude</span><span class="bar-track"><span class="bar-fill" data-bar="claude" style="width:50%;background:linear-gradient(90deg,var(--bone),var(--ink2))"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="claude">92.4k</span></div>
-                      <div class="bar-row"><span class="bar-label">Codex</span><span class="bar-track"><span class="bar-fill" data-bar="codex" style="width:33%;background:linear-gradient(90deg,var(--mid),var(--ash))"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="codex">61.2k</span></div>
-                      <div class="bar-row"><span class="bar-label">Gemini</span><span class="bar-track"><span class="bar-fill" data-bar="gemini" style="width:17%;background:linear-gradient(90deg,var(--graphite),var(--graphite))"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="gemini">30.6k</span></div>
-                    </div>
-                  </div>
-
-                  <div class="card card-tight">
-                    <div class="card-head"><h3>Providers</h3><span class="eyebrow">cost includes cache</span></div>
-                    <table class="tbl" style="margin-top:6px">
-                      <thead><tr><th>Provider</th><th>Model</th><th style="text-align:right">Tokens</th><th style="text-align:right">Cost</th></tr></thead>
-                      <tbody>
-                        <tr><td>Anthropic</td><td class="mono" style="font-size:11.5px">Sonnet 4.5</td><td class="num mono" data-cell="a-tok">92.4k</td><td class="num mono" data-cell="a-cost">$1.62</td></tr>
-                        <tr><td>OpenAI</td><td class="mono" style="font-size:11.5px">GPT-5.1 Codex</td><td class="num mono" data-cell="o-tok">61.2k</td><td class="num mono" data-cell="o-cost">$1.04</td></tr>
-                        <tr><td>Google</td><td class="mono" style="font-size:11.5px">Gemini 2.5 Pro</td><td class="num mono" data-cell="g-tok">30.6k</td><td class="num mono" data-cell="g-cost">$0.52</td></tr>
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-
-                <div id="tokenEmpty" hidden>
-                  <div class="empty">
-                    <span class="mascot m-idle empty-m"></span>
-                    <h4>No cached runs yet</h4>
-                    <p>When a handoff reuses a context instead of re-sending it, the saved tokens show up here.</p>
-                    <button class="btn btn-ghost" data-period-back>Back to today</button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            <!-- ===== SHELF ===== -->
-            <section class="view" data-view="shelf">
-              <div class="view-inner">
-                <div class="segmented" id="shelfSeg" style="align-self:flex-start">
-                  <button class="seg" data-shelf="all" aria-pressed="true">All</button>
-                  <button class="seg" data-shelf="docs" aria-pressed="false">Docs</button>
-                  <button class="seg" data-shelf="images" aria-pressed="false">Images</button>
-                  <button class="seg" data-shelf="pinned" aria-pressed="false">Pinned</button>
-                </div>
-
-                <div id="shelfList">
-                  <div class="view-inner" style="gap:8px">
-                    <button class="shelf-row" data-kind="docs">
-                      <span class="file-ico" style="color:var(--bone)">MD</span>
-                      <span style="min-width:0"><span class="shelf-name">Notch layout spec.md</span><span class="shelf-meta">12.4 KB · Claude · 2h ago</span></span>
-                      <span class="shelf-right">open</span>
-                    </button>
-                    <button class="shelf-row" data-kind="images">
-                      <span class="file-ico" style="color:var(--bone)">PNG</span>
-                      <span style="min-width:0"><span class="shelf-name">panel-states.png</span><span class="shelf-meta">1.1 MB · Codex · 5h ago</span></span>
-                      <span class="shelf-right">open</span>
-                    </button>
-                    <button class="shelf-row" data-kind="docs">
-                      <span class="file-ico" style="color:var(--bone)">MD</span>
-                      <span style="min-width:0"><span class="shelf-name">Token report · Dec.md</span><span class="shelf-meta">8.1 KB · Gemini · yesterday</span></span>
-                      <span class="shelf-right">open</span>
-                    </button>
-                    <button class="shelf-row" data-kind="docs">
-                      <span class="file-ico" style="color:var(--bone)">LOG</span>
-                      <span style="min-width:0"><span class="shelf-name">build.log</span><span class="shelf-meta">3.2 KB · Codex · yesterday</span></span>
-                      <span class="shelf-right">open</span>
-                    </button>
-                  </div>
-                </div>
-
-                <div class="dropzone" id="shelfDrop">Drop a file here to pin it to the notch</div>
-                <div class="stage-caption" id="shelfCap" style="margin-top:2px"><span id="shelfCount">4 artifacts · 1.1 MB</span><span class="mono">pinned 0</span></div>
-
-                <div id="shelfEmpty" hidden>
-                  <div class="empty">
-                    <span class="mascot m-done empty-m"></span>
-                    <h4>Nothing pinned yet</h4>
-                    <p>Pin an artifact and it stays one click from the notch, even after the agents move on.</p>
-                    <button class="btn btn-ghost" data-shelf-back>Browse all files</button>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-          </div><!-- /views -->
-
-          <div class="state-strip" id="stateStrip">
-            <span class="lbl">State</span>
-            <button class="st-chip" data-state="idle" style="--c:var(--ash)" aria-pressed="true"><span class="d"></span>Idle</button>
-            <button class="st-chip" data-state="working" style="--c:var(--ink2)" aria-pressed="false"><span class="d"></span>Working</button>
-            <button class="st-chip" data-state="approval" style="--c:var(--red)" aria-pressed="false"><span class="d"></span>Approval</button>
-            <button class="st-chip" data-state="done" style="--c:var(--bone)" data-k="sq" aria-pressed="false"><span class="d"></span>Done</button>
-            <button class="st-chip" data-state="error" style="--c:var(--red)" data-k="ring" aria-pressed="false"><span class="d"></span>Error</button>
-            <button class="st-chip" data-state="quickask" style="--c:var(--bone)" aria-pressed="false"><span class="d"></span>Quick Ask</button><button class="st-chip" data-state="tokens" data-k="bar" style="--c:var(--mid)" aria-pressed="false"><span class="d"></span>Tokens</button><button class="st-chip" data-state="shelf" data-k="sq" style="--c:var(--ink2)" aria-pressed="false"><span class="d"></span>Shelf</button>
-          </div>
-        </div><!-- /panel -->
-
-        </div><!-- /notch -->
-      </div>
-
-      <div class="stage-caption">
-        <span>Click the notch to open the hub · <span class="mono">Esc</span> collapses · <span class="mono">1-8</span> switch state</span>
-        <span class="mono">chrome is glass · content is solid</span>
-      </div>
-      <div class="stage-bar" id="stateBar">
-        <span class="lbl">State</span>
-        <button class="sbtn" data-s="idle" aria-pressed="false" data-k="o"><i style="color:var(--mid)"></i>Idle</button>
-        <button class="sbtn" data-s="working" aria-pressed="false" data-k="dots"><i style="color:var(--ink2)"></i>Working</button>
-        <button class="sbtn" data-s="ask" aria-pressed="false" data-k="caret"><i style="color:var(--bone)"></i>Quick Ask</button>
-        <button class="sbtn" data-s="approval" aria-pressed="false"><i style="color:var(--red)"></i>Approval</button>
-        <button class="sbtn" data-s="done" aria-pressed="false" data-k="sq"><i style="color:var(--bone)"></i>Done</button>
-        <button class="sbtn" data-s="error" aria-pressed="false" data-k="x"><i style="color:var(--red)"></i>Error</button>
-        <button class="sbtn" data-s="tokens" aria-pressed="false" data-k="bar"><i style="color:var(--mid)"></i>Tokens</button>
-        <button class="sbtn" data-s="shelf" aria-pressed="false" data-k="two"><i style="color:var(--ink2)"></i>Shelf</button>
-        <button class="sbtn" data-s="hub" aria-pressed="false" data-k="grid"><i style="color:var(--bone)"></i>Hub</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 3. panel screens ============ -->
-  <section class="sec" id="screens">
-    <div class="sec-head">
-      <div>
-        <h2>Every screen in the hub</h2>
-        <p>The panel carries the four tabs and every screen behind them: the approval end to end, the build log, the error and its recovery, the quick-ask answer, the token breakdown and both empty states. All eight rendered live at half size.</p>
-      </div>
-    </div>
-    <div class="specs s3" id="panelSpecs"></div>
-  </section>
-
-  <!-- ============ 4. both themes ============ -->
-  <section class="sec" id="themes">
-    <div class="sec-head">
-      <div>
-        <h2>One notch, two themes</h2>
-        <p>Every state, twice. Same geometry, same silhouettes, same place for the accent, same single mark. Paper is not obsidian inverted: the surface is bone, the type is ink, and the notch earns its edge with a hairline and a shadow instead of a glow.</p>
-      </div>
-    </div>
-    <div class="pairs" id="themePairs"></div>
-  </section>
-
-  <!-- ============ 5. yours ============ -->
-  <section class="sec" id="yours">
-    <div class="sec-head">
-      <div>
-        <h2>Yours</h2>
-        <p>Six dials. Everything that makes Skylo read at 38 pixels is behind the lock, and the lock is the point: you get to make it yours without being able to make it ugly. The notch above changes as you click.</p>
-      </div>
-    </div>
-    <div class="prefs">
-      <div class="prefs-col">
-        <h3>Locked</h3>
-        <ul class="locklist" id="lockList"></ul>
-        <p class="note">Not because we do not trust you. Because these five are what keeps a screen readable in any accent, at any density, on any desktop.</p>
-      </div>
-      <div class="prefs-col">
-        <h3>Open</h3>
-        <div class="dial">
-          <span class="lbl">Accent</span>
-          <div class="swatches" id="accentRow"></div>
-          <p class="note">Five, not a colour picker. Each one ships a fill, a label colour and a text tone that clear AA in both themes.</p>
-        </div>
-        <div class="dial">
-          <span class="lbl">Density</span>
-          <div class="seg-row" id="densityRow">
-            <button data-density-set="comfortable" aria-pressed="true">Comfortable</button>
-            <button data-density-set="compact" aria-pressed="false">Compact</button>
-          </div>
-        </div>
-        <div class="dial">
-          <span class="lbl">Agents</span>
-          <div class="seg-row" id="agentsRow"></div>
-          <p class="note">Who appears in the hub, and in what order.</p>
-        </div>
-        <div class="dial">
-          <span class="lbl">Keys</span>
-          <div class="seg-row" id="keysRow">
-            <button data-keys-set="numbers" aria-pressed="true">1 to 8</button>
-            <button data-keys-set="home" aria-pressed="false">Q to I</button>
-            <button data-keys-set="function" aria-pressed="false">F1 to F8</button>
-          </div>
-        </div>
-        <div class="dial">
-          <span class="lbl">Language</span>
-          <div class="seg-row" id="langRow">
-            <button data-lang-set="en" aria-pressed="true">English</button>
-            <button data-lang-set="ar" aria-pressed="false">العربية</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6. three people ============ -->
-  <section class="sec" id="people">
-    <div class="sec-head">
-      <div>
-        <h2>Three people, one frame</h2>
-        <p>The same product, personalised three ways, each in both themes. Nothing here is a mockup: every card is the real panel with its own accent, density, agent set and language, and every one of them still reads.</p>
-      </div>
-    </div>
-    <div class="variants" id="variants"></div>
-  </section>
-
-  <!-- ============ 7. contrast ============ -->
-  <section class="sec" id="contrast">
-    <div class="sec-head">
-      <div>
-        <h2>Contrast</h2>
-        <p>Measured on the rendered page, not judged by eye: every text and control pair, at the size it actually renders, in both themes and in every accent. AA is 4.5:1 for text and 3:1 for a mark or a border.</p>
-      </div>
-    </div>
-    <!--CONTRAST-->
-  </section>
-
-  <!-- ============ 8. coverage ============ -->
-  <section class="sec" id="coverage">
-    <div class="sec-head">
-      <div>
-        <h2>Coverage</h2>
-        <p>Fifteen screens, each checked at 1440 and at 390. Every one of them is reachable in the live notch above.</p>
-      </div>
-    </div>
-    <div class="cov">
-      <div class="cov-row head"><span>Screen</span><span class="d">State</span><span class="why">What it proves</span><span style="text-align:center">1440</span><span style="text-align:center">390</span></div>
-      <div class="cov-row"><b>Collapsed idle</b><span class="d">idle</span><span class="why">the minimum: nothing asks for input</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Working</b><span class="d">working</span><span class="why">a run in progress, live progress strip</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Quick ask, empty</b><span class="d">ask</span><span class="why">a composer with a caret and suggestions</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Quick ask, answer</b><span class="d">hub › Quick Ask</span><span class="why">a real answer with its source agents</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Tokens, today</b><span class="d">tokens</span><span class="why">a meter that adds up to the total</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Tokens, breakdown</b><span class="d">hub › Tokens</span><span class="why">by agent, by provider, by period</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Tokens, nothing cached</b><span class="d">hub › Tokens › Cached</span><span class="why">an empty state with a way back</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Shelf, items</b><span class="d">shelf</span><span class="why">a container of real artifacts</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Shelf, nothing pinned</b><span class="d">hub › Shelf › Pinned</span><span class="why">an empty state that keeps the count honest</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Approval, waiting</b><span class="d">approval</span><span class="why">a held decision with its controls</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Approval, detail</b><span class="d">hub › approval</span><span class="why">command, files, network, steps, warning</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Approval, confirmed</b><span class="d">done</span><span class="why">the close: what ran, what changed</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Error</b><span class="d">error</span><span class="why">the break, in one line, with a retry</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Error, recovery</b><span class="d">hub › error</span><span class="why">the log and the suggested fix</span><span class="ok">✓</span><span class="ok">✓</span></div>
-      <div class="cov-row"><b>Agent hub</b><span class="d">hub</span><span class="why">who is doing what, and what is waiting</span><span class="ok">✓</span><span class="ok">✓</span></div>
-    </div>
-    <div class="cov-note">Sample data, internally consistent: 92.4k + 61.2k + 30.6k = 184.2k tokens, $1.62 + $1.04 + $0.52 = $3.18, 4 artifacts totalling 1.1 MB, one build of 38s writing 12 files.</div>
-  </section>
-
   <div class="foot">
-    <span>Skylo · interactive prototype v4 · sample data</span>
+    <span>Skylo · interactive prototype v5 · liquid glass · sample data</span>
     <span class="mono">states carry the meaning · no dead ends</span>
   </div>
 
@@ -3215,6 +2654,11 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
   /* ================= appearance: palettes, presets, the check ================= */
 var rootEl = document.documentElement;
 
+/* the material: one floor, and the tint each theme is cut from */
+var GLASS = { floor: 0.90, ink: { light: 0.68, dark: 0.62 } };
+function glassTint(p){ return lum(p.bg) > 0.42 ? mix(p.bg, '#FFFFFF', 0.86) : mix(p.bg, p.fg, 0.05); }
+function glassOver(p, wall, a){ return comp(glassTint(p), (a === undefined ? GLASS.floor : a), wall); }
+
 function hx(h){
   h = (h || '').replace('#', '').trim().toLowerCase();
   if(h.length === 3) h = h.split('').map(function(c){ return c + c; }).join('');
@@ -3235,13 +2679,17 @@ function adjust(c, against, target){
 function derive(p){
   var bg = p.bg, fg = p.fg, acc = p.acc;
   var isLight = lum(bg) > 0.42;
-  var accText = adjust(acc, mix(bg, fg, 0.10), 4.7);
+  var tint = glassTint(p);
+  var overWhite = glassOver(p, '#FFFFFF'), overBlack = glassOver(p, '#000000');
+  var worst = Math.abs(lum(overWhite) - lum(acc)) <= Math.abs(lum(overBlack) - lum(acc)) ? overWhite : overBlack;
+  var accText = adjust(acc, worst, 4.7);
+  var accMark = adjust(acc, worst, 3.05);
   var cands = ['#FFF8F3', '#14110E', bg].filter(function(c){ return ratio(c, acc) >= 4.5; });
   cands.sort(function(a, b){ return ratio(b, acc) - ratio(a, acc); });
   var onAcc = cands[0] || (lum(acc) > 0.4 ? '#14110E' : '#FFF8F3');
   var sh = isLight ? '74,54,26' : '0,0,0';
   return {
-    isLight: isLight, onAcc: onAcc, accText: accText,
+    isLight: isLight, onAcc: onAcc, accText: accText, accMark: accMark,
     vars: {
       '--bg': bg, '--bg2': mix(bg, fg, 0.02), '--surface': mix(bg, fg, 0.035), '--surface2': mix(bg, fg, 0.02),
       '--raise': mix(bg, fg, 0.06), '--raise2': mix(bg, fg, 0.08), '--raise3': mix(bg, fg, 0.12),
@@ -3251,9 +2699,19 @@ function derive(p){
       '--fg-rgb': rgb(fg).join(','), '--bg-rgb': rgb(bg).join(','), '--acc-rgb': rgb(acc).join(','),
       '--acc': acc, '--acc2': mix(acc, '#000000', 0.15), '--acctext': accText, '--onacc': onAcc,
       '--red': acc, '--red2': acc, '--redtext': accText, '--onred': onAcc,
-      '--glass-1': al(mix(bg, fg, 0.05), 0.93), '--glass-2': al(mix(bg, fg, 0.03), 0.95), '--glass-3': al(mix(bg, fg, 0.015), 0.96),
-      '--glass-line': al(fg, 0.20), '--glass-top': al(fg, 0.10), '--glass-bot': al(bg, 0.55),
-      '--notch-shadow': '0 26px 54px -20px rgba(' + sh + ',0.42), 0 3px 8px -3px rgba(' + sh + ',0.24), 0 0 0 1px ' + al(fg, 0.10),
+      '--glass-1': al(tint, GLASS.floor), '--glass-2': al(mix(tint, bg, 0.30), 0.92), '--glass-3': al(mix(tint, bg, 0.55), 0.94),
+      '--glass-floor': GLASS.floor.toFixed(2), '--glass-ink': isLight ? GLASS.ink.light : GLASS.ink.dark,
+      '--glass-line': al(fg, isLight ? 0.14 : 0.16),
+      '--glass-top': isLight ? 'rgba(255,255,255,.90)' : al(fg, 0.30),
+      '--glass-bot': isLight ? 'rgba(20,17,14,.06)' : 'rgba(0,0,0,.55)',
+      '--glass-ring': al(fg, isLight ? 0.05 : 0.06),
+      '--glass-edge': al(fg, isLight ? 0.07 : 0.09),
+      '--glass-spec': isLight ? 'rgba(255,255,255,.45)' : 'rgba(255,255,255,.10)',
+      '--glass-inner': isLight ? 'rgba(255,255,255,.34)' : al(fg, 0.05),
+      '--glass-inner-line': al(fg, isLight ? 0.08 : 0.11),
+      '--glass-sheen': isLight ? 'rgba(255,255,255,.55)' : 'rgba(255,255,255,.05)',
+      '--accmark': accMark,
+      '--notch-shadow': '0 34px 86px -32px rgba(' + sh + ',0.66), 0 12px 26px -14px rgba(' + sh + ',0.44), 0 0 0 1px ' + al(fg, 0.08),
       '--desk-shadow': '0 40px 100px -55px rgba(' + sh + ',0.5)',
       '--plinth': isLight ? 'rgba(11,10,8,.94)' : 'transparent',
       '--plinth-w': isLight ? '7px' : '0px',
@@ -3284,7 +2742,7 @@ var PRESETS = {
 var PAL = { light: {bg:'#F4EFE6', fg:'#14110E', acc:'#A20C17'},
             dark:  {bg:'#08080A', fg:'#F2EDE4', acc:'#C4121F'} };
 var CFG = { theme:'auto', preset:{light:'paper', dark:'obsidian'}, density:'comfortable',
-            agents:['claude','codex','gemini'], keys:'numbers', lang:'en' };
+            agents:['claude','codex','gemini'], keys:'numbers', lang:'en', material:'glass' };
 var KEYMAPS = { numbers:['1','2','3','4','5','6','7','8'], home:['q','w','e','r','t','y','u','i'],
                 function:['f1','f2','f3','f4','f5','f6','f7','f8'] };
 var STATE_ORDER = ['idle','working','ask','approval','done','error','tokens','shelf'];
@@ -3341,6 +2799,7 @@ function applyAll(){
   var t = activeTheme();
   var d = derive(PAL[t]);
   paint(rootEl, d.vars);
+  rootEl.setAttribute('data-material', CFG.material);
   rootEl.setAttribute('data-density', CFG.density);
   rootEl.removeAttribute('data-accent');
   orderAgents(panelEl, CFG.agents);
@@ -3358,17 +2817,20 @@ function applyAll(){
 
 /* ---------- the check ---------- */
 function comp(c, a, under){ return mix(under, c, a); }
+function worseOf(a, b, other){
+  return ratio(other, a) <= ratio(other, b) ? a : b;
+}
 function checkRows(theme){
   var p = PAL[theme], d = derive(p);
-  var surf = mix(p.bg, p.fg, 0.035);
-  var muted = mix(p.bg, p.fg, 0.62);
+  var muted = mix(p.bg, p.fg, theme === 'light' ? GLASS.ink.light : GLASS.ink.dark);
+  var overWhite = glassOver(p, '#FFFFFF'), overBlack = glassOver(p, '#000000');
   return [
-    {name:'Text on the surface', fg:p.fg, bg:surf, need:4.5},
-    {name:'Muted text on the surface', fg:muted, bg:surf, need:4.5},
-    {name:'Accent as the one mark', fg:p.acc, bg:surf, need:3.0},
-    {name:'Label on the accent', fg:d.onAcc, bg:p.acc, need:4.5},
-    {name:'Composited over a white wallpaper', fg:p.fg, bg:comp(surf, 0.94, '#FFFFFF'), need:4.5},
-    {name:'Composited over a black wallpaper', fg:p.fg, bg:comp(surf, 0.94, '#000000'), need:4.5}
+    {name:'Text on the glass, over a white wallpaper', fg:p.fg, bg:overWhite, need:4.5},
+    {name:'Text on the glass, over a black wallpaper', fg:p.fg, bg:overBlack, need:4.5},
+    {name:'Muted text, worst of the two wallpapers', fg:muted, bg:worseOf(overWhite, overBlack, muted), need:4.5},
+    {name:'The accent as the one mark on the glass', fg:d.accMark, bg:worseOf(overWhite, overBlack, d.accMark), need:3.0},
+    {name:'The accent where it carries text', fg:d.accText, bg:worseOf(overWhite, overBlack, d.accText), need:4.5},
+    {name:'Label on the accent', fg:d.onAcc, bg:p.acc, need:4.5}
   ];
 }
 function paintCheck(){
@@ -3393,19 +2855,29 @@ function paintCheck(){
     v.textContent = fails ? fails + ' of ' + rows.length + ' fail' : 'all ' + rows.length + ' pass';
     v.className = 'verdict' + (fails ? ' bad' : '');
   }
+  var fn = document.getElementById('floorNote');
+  if(fn){
+    var wt = Math.min(ratio(rows[0].fg, rows[0].bg), ratio(rows[1].fg, rows[1].bg));
+    fn.innerHTML = 'Opacity floor <b>' + GLASS.floor.toFixed(2) + '</b>. At that floor the worst case is <b>' +
+      wt.toFixed(1) + ':1</b> for text, <b>' + ratio(rows[2].fg, rows[2].bg).toFixed(1) + ':1</b> for muted text, <b>' +
+      ratio(rows[3].fg, rows[3].bg).toFixed(1) + ':1</b> for the accent as a mark. The blur and the rim carry the glass reading; the floor is what keeps it readable.';
+  }
   var note = document.getElementById('checkNote');
   if(note){
     note.textContent = fails
-      ? 'This combination is not readable: ' + fails + ' of ' + rows.length + ' pairs sit under AA at their real size. Nothing is blocked and nothing is hidden. Pick a preset, or change a hex.'
-      : 'All four pairs clear AA at their real size, measured on the colours you chose rather than ours. The accent keeps its one job: it lands once, on the thing that is live or waiting.';
+      ? 'This combination is not readable: ' + fails + ' of ' + rows.length + ' pairs sit under AA on the glass at the floor. Nothing is blocked and nothing is hidden. Pick a preset, or change a hex.'
+      : 'All ' + rows.length + ' pairs clear AA on the glass, at the floor, against a white and a black wallpaper, measured on the colours you chose rather than ours. The accent keeps its one job: it lands once, on the thing that is live or waiting.';
   }
   var edge = document.getElementById('edgeNote');
   if(edge){
-    var surf = mix(PAL[theme].bg, PAL[theme].fg, 0.035);
-    edge.textContent = 'A notch the same colour as the bar measures ' +
-      ratio(surf, theme === 'light' ? '#EFEDE8' : '#101013').toFixed(2) + ':1, and no fill can fix that. ' +
-      'It stays an object through a hairline in the foreground tone and a shadow, which is why it is shown over both bars rather than argued about.';
+    var ow = glassOver(PAL[theme], '#FFFFFF'), ob = glassOver(PAL[theme], '#000000');
+    edge.textContent = 'Over a white menu bar the glass composites to ' + ow.toUpperCase() + ' and the text lands at ' +
+      ratio(PAL[theme].fg, ow).toFixed(1) + ':1; over a black one, ' + ob.toUpperCase() + ' at ' +
+      ratio(PAL[theme].fg, ob).toFixed(1) + ':1. That is what the floor buys: below ' + GLASS.floor.toFixed(2) +
+      ' the wallpaper starts deciding the contrast, so the floor is not a setting.';
   }
+  var fl = document.getElementById('floorRead');
+  if(fl) fl.textContent = 'floor ' + GLASS.floor.toFixed(2);
 }
 
 function paintBars(){
@@ -3464,7 +2936,9 @@ function paintHex(){
   var adj = document.getElementById('accAdj');
   if(adj){
     adj.innerHTML = 'drawn as <b style="color:' + d.accText + '">' + d.accText + '</b> when it carries text' +
-      (d.accText.toLowerCase() === PAL[t].acc.toLowerCase() ? ' (no change needed)' : ' (lightened from ' + PAL[t].acc + ')');
+      (d.accText.toLowerCase() === PAL[t].acc.toLowerCase() ? ' (no change needed)' : ' (lightened from ' + PAL[t].acc + ')') +
+      ', and as <b style="color:' + d.accMark + '">' + d.accMark + '</b> when it has to be a mark on the glass' +
+      (d.accMark.toLowerCase() === PAL[t].acc.toLowerCase() ? ' (no change needed)' : ' (lightened from ' + PAL[t].acc + ')');
   }
   document.querySelectorAll('[data-hex]').forEach(function(inp){
     var parts = inp.dataset.hex.split('.'), theme = parts[0], key = parts[1];
@@ -3543,8 +3017,17 @@ function wireControls(){
       advBox.hidden = !open;
     });
   }
+  var mr = document.getElementById('materialRow');
+  if(mr) mr.addEventListener('click', function(e){
+    var b = e.target.closest('[data-material-set]'); if(!b) return;
+    CFG.material = b.dataset.materialSet;
+    mr.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.materialSet === CFG.material ? 'true' : 'false'); });
+    applyAll();
+  });
   var rs = document.getElementById('resetAll');
   if(rs) rs.addEventListener('click', function(){
+    CFG.material = 'glass';
+    if(mr) mr.querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x.dataset.materialSet === 'glass' ? 'true' : 'false'); });
     ['light','dark'].forEach(function(th){
       var pr = PRESETS[th].filter(function(x){ return x.id === CFG.preset[th]; })[0] || PRESETS[th][0];
       PAL[th] = {bg:pr.bg, fg:pr.fg, acc:pr.acc};
@@ -3716,6 +3199,8 @@ document.addEventListener('keydown', function(e){
     if(!h) return;
     var q = {};
     h.split('&').forEach(function(p){ var kv = p.split('='); q[kv[0]] = kv[1]; });
+    if(q.theme){ CFG.theme = q.theme; applyAll(); }
+    if(q.material){ CFG.material = q.material; applyAll(); }
     if(q.state) setState(q.state);
     if(q.view) setView(q.view);
     if(q.notext === '1'){ if(tBtn) tBtn.click(); }
