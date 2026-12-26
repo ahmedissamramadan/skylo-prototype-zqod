@@ -22,17 +22,17 @@
   --surface-3:#141418;
   --line:rgba(242,237,228,.09);
   --line-2:rgba(242,237,228,.16);
-  --text:#EAF8FF;
+  --text:#F2EDE4;
   --dim:rgba(242,237,228,.64);
   --faint:rgba(242,237,228,.40);
-  --cyan:#70D8F5;
-  --lav:#A99BEF;
-  --amber:#FFB547;
-  --mint:#4CE0B3;
-  --coral:#FF6B7A;
-  --blue:#5B9DFF;
-  --violet:#C77DFF;
-  --pink:#F79AD3;
+  --cyan:#F2EDE4;
+  --lav:#BDB6AB;
+  --amber:#C4121F;
+  --mint:#F2EDE4;
+  --coral:#C4121F;
+  --blue:#BDB6AB;
+  --violet:#BDB6AB;
+  --pink:#8A857E;
   --spring:cubic-bezier(.38,.82,.2,1);
   /* type scale */
   --t1:11px; --t2:12.5px; --t3:14px; --t4:16px; --t5:22px; --t6:30px;
@@ -258,7 +258,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .er-rail{height:3px;background:linear-gradient(90deg, var(--coral), rgba(196,18,31,.2));flex:0 0 auto}
 .er-body{display:flex;gap:12px;padding:12px 16px 0;align-items:flex-start}
 .er-m{width:42px;height:42px;transform:rotate(-7deg);filter:drop-shadow(0 4px 12px rgba(196,18,31,.3))}
-.er-title{font-size:var(--t4);font-weight:600;letter-spacing:-.01em;color:#F7E7E2}
+.er-title{font-size:var(--t4);font-weight:600;letter-spacing:-.01em;color:#F2EDE4}
 .er-line{margin-top:5px;font-family:'JetBrains Mono',monospace;font-size:10.5px;color:rgba(255,214,219,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:452px}
 .er-line b{color:var(--coral);font-weight:500}
 .er-more{font-size:10.5px;color:var(--faint);margin-top:5px}
@@ -468,7 +468,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .screen-sub{font-size:13px;color:var(--dim);margin-top:4px;line-height:1.55}
 .cmd-block{position:relative;background:#0A0A0C;border:1px solid var(--line);border-radius:11px;padding:12px 13px;display:flex;align-items:center;gap:10px}
 .cmd-block .p{color:var(--mint);font-size:12px;user-select:none}
-.cmd-block code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmd-block code{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--text);white-space:normal;overflow-wrap:anywhere;line-height:1.45;min-width:0}
 .cmd-block .copy{margin-left:auto;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line);border-radius:6px;padding:3px 7px;transition:.2s}
 .cmd-block .copy:hover{color:var(--text);border-color:var(--line-2)}
 .detail-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:11px;overflow:hidden}
@@ -582,6 +582,9 @@ body.no-text .spec-cap b{color:var(--text)}
 .cov-row b{font-weight:500}
 .cov-row .d{color:var(--dim)}
 .cov-row .ok{color:var(--mint);text-align:center;font-size:13px}
+.cov-row.head .d{color:var(--faint)}
+.cov-row.head span{white-space:nowrap}
+.cov-row .ok{white-space:nowrap}
 .cov-note{margin-top:10px;font-size:11.5px;color:var(--faint)}
 
 /* ============ footer ============ */
@@ -624,9 +627,16 @@ body.no-text .spec-cap b{color:var(--text)}
   .kpis{grid-template-columns:1fr 1fr}
   .kpi:last-child{grid-column:span 2}
   .detail-grid{grid-template-columns:1fr}
-  .cov-row{grid-template-columns:1.3fr 46px 46px;font-size:11px;padding:9px 11px}
-  .cov-row .d,.cov-row .why{display:none}
-  .er-line{max-width:calc(100vw - 140px)}
+  .cov{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .cov-row{grid-template-columns:minmax(0,1fr) minmax(0,.92fr) 34px 34px;font-size:11px;padding:9px 10px;column-gap:8px}
+  .cov-row .why{display:none}
+  .cov-row .d{font-size:10px;line-height:1.3}
+  .cov-row.head{position:sticky;top:0}
+  .er-line{max-width:calc(100vw - 140px);white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+  .er-body{padding:10px 12px 0;gap:9px}
+  .er-m{width:34px;height:34px}
+  .er-actions{padding:9px 12px 11px}
+
   .ask-chips,.ask-hint{padding-left:0}
 }
 @media (prefers-reduced-motion:reduce){
@@ -877,7 +887,7 @@ body::after{
 .chip,.sug{background:transparent;border:1px solid rgba(242,237,228,.10);border-radius:2px;color:var(--dim);
   font-family:'Instrument Sans',sans-serif;font-size:10px}
 .er-rail,.ap-rail{background:var(--red)}
-.er-line{font-family:'DM Mono',monospace;color:rgba(255,170,170,.85)}
+.er-line{font-family:'DM Mono',monospace;color:rgba(242,237,228,.78)}
 .dn-ring{border-color:var(--bone)}
 .check-ring{border-color:var(--bone)}
 .tbl,.matrix{border-color:var(--line)}
@@ -1309,9 +1319,9 @@ body::after{
                   </div>
                   <p style="margin-top:6px">Claude finished the layout spec and passed the same context to Codex. Nothing was re-sent, so the second agent started with the plan already loaded.</p>
                   <div class="chain">
-                    <span class="chip"><span class="d" style="background:#E8C39A"></span>Claude</span>
+                    <span class="chip"><span class="d" style="background:#F2EDE4"></span>Claude</span>
                     <span class="chain-arrow">handoff</span>
-                    <span class="chip"><span class="d" style="background:#8FB3D8"></span>Codex</span>
+                    <span class="chip"><span class="d" style="background:#8A857E"></span>Codex</span>
                     <span class="chip mono" style="margin-left:auto">ctx 8.4k</span>
                   </div>
                 </div>
@@ -1319,7 +1329,7 @@ body::after{
                 <div class="card card-approval">
                   <div class="card-head">
                     <span class="eyebrow">Approval needed</span>
-                    <span class="badge" style="color:var(--amber);border-color:rgba(255,181,71,.3);background:rgba(255,181,71,.08)">waiting 2m</span>
+                    <span class="badge" style="color:var(--faint);border-color:rgba(242,237,228,.18);background:rgba(242,237,228,.04)">waiting 2m</span>
                   </div>
                   <div class="appr-body">
                     <div style="min-width:0;flex:1">
@@ -1406,7 +1416,7 @@ body::after{
                 </div>
                 <div class="screen-body">
                   <div>
-                    <h3 class="screen-title" style="color:#FFD7DB">Build failed</h3>
+                    <h3 class="screen-title" style="color:#F2EDE4">Build failed</h3>
                     <p class="screen-sub">Codex stopped after 3 attempts. Nothing was deployed and <span class="mono">dist/</span> is untouched.</p>
                   </div>
                   <div class="log"><span class="err">✕ src/panel.ts:88</span>  Type 'NotchState' is not assignable to 'SurfaceState'
@@ -1506,9 +1516,9 @@ body::after{
                   <div class="card card-tight">
                     <div class="card-head"><h3>By agent</h3><span class="eyebrow mono" id="barsTotal">184.2k total</span></div>
                     <div style="margin-top:8px">
-                      <div class="bar-row"><span class="bar-label">Claude</span><span class="bar-track"><span class="bar-fill" data-bar="claude" style="width:50%;background:linear-gradient(90deg,#E8C39A,#D9A46F)"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="claude">92.4k</span></div>
-                      <div class="bar-row"><span class="bar-label">Codex</span><span class="bar-track"><span class="bar-fill" data-bar="codex" style="width:33%;background:linear-gradient(90deg,#BFD7F0,#8FB3D8)"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="codex">61.2k</span></div>
-                      <div class="bar-row"><span class="bar-label">Gemini</span><span class="bar-track"><span class="bar-fill" data-bar="gemini" style="width:17%;background:linear-gradient(90deg,#C7C2F5,#A99BEF)"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="gemini">30.6k</span></div>
+                      <div class="bar-row"><span class="bar-label">Claude</span><span class="bar-track"><span class="bar-fill" data-bar="claude" style="width:50%;background:linear-gradient(90deg,#F2EDE4,#BDB6AB)"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="claude">92.4k</span></div>
+                      <div class="bar-row"><span class="bar-label">Codex</span><span class="bar-track"><span class="bar-fill" data-bar="codex" style="width:33%;background:linear-gradient(90deg,#8A857E,#6B6660)"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="codex">61.2k</span></div>
+                      <div class="bar-row"><span class="bar-label">Gemini</span><span class="bar-track"><span class="bar-fill" data-bar="gemini" style="width:17%;background:linear-gradient(90deg,#4A4741,#3F3C38)"></span></span><span class="mono" style="font-size:11.5px;text-align:right" data-val="gemini">30.6k</span></div>
                     </div>
                   </div>
 
@@ -1549,22 +1559,22 @@ body::after{
                 <div id="shelfList">
                   <div class="view-inner" style="gap:8px">
                     <button class="shelf-row" data-kind="docs">
-                      <span class="file-ico" style="color:#70D8F5">MD</span>
+                      <span class="file-ico" style="color:#BDB6AB">MD</span>
                       <span style="min-width:0"><span class="shelf-name">Notch layout spec.md</span><span class="shelf-meta">12.4 KB · Claude · 2h ago</span></span>
                       <span class="shelf-right">open</span>
                     </button>
                     <button class="shelf-row" data-kind="images">
-                      <span class="file-ico" style="color:#A99BEF">PNG</span>
+                      <span class="file-ico" style="color:#BDB6AB">PNG</span>
                       <span style="min-width:0"><span class="shelf-name">panel-states.png</span><span class="shelf-meta">1.1 MB · Codex · 5h ago</span></span>
                       <span class="shelf-right">open</span>
                     </button>
                     <button class="shelf-row" data-kind="docs">
-                      <span class="file-ico" style="color:#4CE0B3">MD</span>
+                      <span class="file-ico" style="color:#8A857E">MD</span>
                       <span style="min-width:0"><span class="shelf-name">Token report · Dec.md</span><span class="shelf-meta">8.1 KB · Gemini · yesterday</span></span>
                       <span class="shelf-right">open</span>
                     </button>
                     <button class="shelf-row" data-kind="docs">
-                      <span class="file-ico" style="color:#FFB547">LOG</span>
+                      <span class="file-ico" style="color:#6B6660">LOG</span>
                       <span style="min-width:0"><span class="shelf-name">build.log</span><span class="shelf-meta">3.2 KB · Codex · yesterday</span></span>
                       <span class="shelf-right">open</span>
                     </button>
@@ -1640,7 +1650,7 @@ body::after{
       </div>
     </div>
     <div class="cov">
-      <div class="cov-row head"><span>Screen</span><span>State</span><span class="why">What it proves</span><span style="text-align:center">1440</span><span style="text-align:center">390</span></div>
+      <div class="cov-row head"><span>Screen</span><span class="d">State</span><span class="why">What it proves</span><span style="text-align:center">1440</span><span style="text-align:center">390</span></div>
       <div class="cov-row"><b>Collapsed idle</b><span class="d">idle</span><span class="why">the minimum: nothing asks for input</span><span class="ok">✓</span><span class="ok">✓</span></div>
       <div class="cov-row"><b>Working</b><span class="d">working</span><span class="why">a run in progress, live progress strip</span><span class="ok">✓</span><span class="ok">✓</span></div>
       <div class="cov-row"><b>Quick ask, empty</b><span class="d">ask</span><span class="why">a composer with a caret and suggestions</span><span class="ok">✓</span><span class="ok">✓</span></div>
@@ -1661,7 +1671,7 @@ body::after{
   </section>
 
   <div class="foot">
-    <span>Skylo · interactive prototype v3 · sample data</span>
+    <span>Skylo · interactive prototype v4 · sample data</span>
     <span class="mono">states carry the meaning · no dead ends</span>
   </div>
 
