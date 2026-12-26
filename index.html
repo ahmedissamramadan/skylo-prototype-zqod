@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en">
 <head>
+<script>/* phones: a crash is worse than a flatter material. Set before first paint. */
+(function(){try{
+  var coarse = matchMedia('(pointer: coarse)').matches;
+  var narrow = Math.min(screen.width, screen.height) < 760;
+  if(coarse || narrow) document.documentElement.setAttribute('data-lite','1');
+}catch(e){}})();</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
@@ -1838,6 +1844,62 @@ body .state-strip .st-chip[aria-pressed="true"]{background:var(--sel)!important;
 [data-material="glass"] .state-strip .st-chip,
 [data-material="glass"] .st-idle .idle-label,
 [data-material="glass"] .st-working .wk-label{ mix-blend-mode: var(--glass-vib); }
+/* ---------- phones: the page has to open ----------
+   Forty-two glass surfaces, each with two backdrop filters, is more than a phone's
+   web process will hold. In lite mode the material keeps its tint, its rim and its
+   crescent (all gradients, all free) and gives up the backdrop blur everywhere except
+   the one live demo. */
+[data-lite="1"] .glass-shell,
+[data-lite="1"] .glass-shell::before,
+[data-lite="1"] .menubar,
+[data-lite="1"] .dock,
+[data-lite="1"] .card,
+[data-lite="1"] .agent-row,
+[data-lite="1"] .kpi,
+[data-lite="1"] .sh-item,
+[data-lite="1"] .shelf-row,
+[data-lite="1"] .state-card,
+[data-lite="1"] .ask-field,
+[data-lite="1"] .cmd-block,
+[data-lite="1"] .ap-cmd,
+[data-lite="1"] .appr-cmd,
+[data-lite="1"] .log,
+[data-lite="1"] .wallpaper,
+[data-lite="1"] .desk{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}
+[data-lite="1"] .glass-shell{
+  background:
+    linear-gradient(180deg, rgba(255,255,255,calc(.10 * var(--glass-lift))) 0%, rgba(255,255,255,0) 38%),
+    linear-gradient(0deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,0) 26%),
+    color-mix(in srgb, var(--glass-tint) calc(100% * var(--glass-a) + 14%), transparent);
+}
+[data-lite="1"] .glass-shell::before{
+  background:linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.02) 40%, rgba(255,255,255,.07));
+}
+[data-lite="1"] .card,
+[data-lite="1"] .agent-row,
+[data-lite="1"] .kpi,
+[data-lite="1"] .sh-item,
+[data-lite="1"] .shelf-row,
+[data-lite="1"] .state-card,
+[data-lite="1"] .ask-field,
+[data-lite="1"] .cmd-block,
+[data-lite="1"] .ap-cmd,
+[data-lite="1"] .appr-cmd,
+[data-lite="1"] .log{
+  background:color-mix(in srgb, var(--glass-content) calc(100% * var(--glass-content-a) + 10%), transparent);
+}
+/* one live lens is affordable, and it is the thing people came to see */
+[data-lite="1"] #live .glass-shell{
+  -webkit-backdrop-filter:blur(5px) saturate(180%) brightness(1.05)!important;
+  backdrop-filter:blur(5px) saturate(180%) brightness(1.05)!important;
+}
+[data-lite="1"] #live .glass-shell::before{
+  -webkit-backdrop-filter:blur(.5px) saturate(220%) brightness(1.18)!important;
+  backdrop-filter:blur(.5px) saturate(220%) brightness(1.18)!important;
+}
+[data-lite="1"] .glass-shell{box-shadow:inset 0 1px 0 var(--glass-top),inset 0 -1px 0 var(--glass-bot)}
 </style>
 </head>
 <body>
@@ -3337,10 +3399,29 @@ document.addEventListener('keydown', function(e){
 
 
   /* ---------- boot ---------- */
-  buildSpecimens();
-  buildPanelSpecimens();
-  buildPairs();
-  buildVariants();
+  /* build a specimen section when it comes near the viewport, not all at once:
+     forty-two glass surfaces alive at boot is what a phone cannot hold */
+  (function lazySections(){
+    var jobs = [
+      ['#stateSpecs', buildSpecimens],
+      ['#panelSpecs', buildPanelSpecimens],
+      ['#themePairs', buildPairs],
+      ['#variants', buildVariants]
+    ];
+    if(!('IntersectionObserver' in window)){
+      jobs.forEach(function(j){ j[1](); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        jobs.forEach(function(j){
+          if(document.querySelector(j[0]) === e.target){ io.unobserve(e.target); try{ j[1](); }catch(err){} }
+        });
+      });
+    }, {rootMargin:'800px 0px'});
+    jobs.forEach(function(j){ var el = document.querySelector(j[0]); if(el) io.observe(el); });
+  })();
   wireControls();
   setState('idle');
   setView('hub');
